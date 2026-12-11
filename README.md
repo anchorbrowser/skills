@@ -2,39 +2,31 @@
 
 Agent skills for [Anchor Browser](https://anchorbrowser.io): cloud browsers for AI agents.
 
-| Skill | Use it when | Needs |
-| --- | --- | --- |
-| [`anchorbrowser-mcp`](anchorbrowser-mcp/SKILL.md) | The agent has the Anchor MCP tools and a task needs a real browser. | The MCP server `https://api.anchorbrowser.io/v1/mcp`, connected in your client. |
-| [`anchorbrowser`](anchorbrowser/SKILL.md) | The agent should write and run code with the TypeScript SDK. | `ANCHORBROWSER_API_KEY` in the environment. |
+## `anchorbrowser`
 
-Pick one per agent. Both cover the same jobs, so installing both gives the agent two ways to do everything.
+One skill that teaches an agent to use Anchor well, whichever way it reaches Anchor: the MCP tools, the TypeScript or Python SDK, or the REST API.
+
+[`SKILL.md`](anchorbrowser/SKILL.md) is a short router. It tells the agent how to look things up in the Anchor docs and API reference, then sends it to one reference file for the job at hand:
+
+| File | Covers |
+| --- | --- |
+| [`CONFIGURATION.md`](anchorbrowser/CONFIGURATION.md) | Which session settings for which site: the ladder from a default session to Mac hardware, proxies, location, timeouts |
+| [`BLOCKED.md`](anchorbrowser/BLOCKED.md) | Working out why a run was blocked and what to change |
+| [`LOGINS.md`](anchorbrowser/LOGINS.md) | Identities, applications, sign-in links, MFA |
+| [`TASKS.md`](anchorbrowser/TASKS.md) | Saved tasks, the action index, plain-language web tasks |
+| [`EXTRACTION.md`](anchorbrowser/EXTRACTION.md) | One page fetched, captured or printed in a single call |
+| [`MCP.md`](anchorbrowser/MCP.md) | The three MCP servers and which tool to call |
+| [`SDK.md`](anchorbrowser/SDK.md) | Calling Anchor from TypeScript or Python |
+
+The files point at the docs for request bodies, defaults and limits instead of repeating them, so they stay correct when the product changes. What they add is the judgment that spans pages: start with the lightest setup, move up one step at a time, end every session.
 
 ## Install
 
 With the [skills CLI](https://skills.sh):
 
 ```bash
-npx skills add anchorbrowser/skills --skill anchorbrowser-mcp
 npx skills add anchorbrowser/skills --skill anchorbrowser
 ```
-
-List what this repo offers:
-
-```bash
-npx skills add anchorbrowser/skills --list
-```
-
-The skills also ship inside Anchor's plugins, where they install with the plugin:
-
-- `anchorbrowser-mcp` comes with the hosted MCP plugins in [anchor-mcp-plugin](https://github.com/anchorbrowser/anchor-mcp-plugin).
-- `anchorbrowser` comes with the SDK plugin in [anchorbrowser-plugin](https://github.com/anchorbrowser/anchorbrowser-plugin).
-
-## Where each skill is maintained
-
-The files here are copies. Change a skill at its source, then copy it here, so every install gets the same text.
-
-- `anchorbrowser`: `skills/anchorbrowser/SKILL.md` in [anchorbrowser-plugin](https://github.com/anchorbrowser/anchorbrowser-plugin).
-- `anchorbrowser-mcp`: `hermes-mcp/skills/anchorbrowser-mcp/SKILL.md` in [anchorbrowser-plugin](https://github.com/anchorbrowser/anchorbrowser-plugin).
 
 ## Removed: `anchorbrowser-cli`
 

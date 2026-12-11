@@ -4,10 +4,6 @@
 
 Agent skills for [Anchor Browser](https://anchorbrowser.io), cloud browsers for AI agents. Skills follow the [Agent Skills](https://agentskills.io) format.
 
-## Why this exists
-
-Stale docs were one of the biggest blockers for agents using Anchor. So the docs and these skills are maintained together. The skills point at the live docs for request bodies, defaults and limits instead of copying them, so they stay correct when the product changes. What the skills add is the judgment that spans pages: start with the lightest setup, move up one step at a time, end every session.
-
 ## Install
 
 With the [skills CLI](https://skills.sh):

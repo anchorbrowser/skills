@@ -2,6 +2,14 @@
 
 Agent skills for [Anchor Browser](https://anchorbrowser.io): cloud browsers for AI agents.
 
+## Install
+
+With the [skills CLI](https://skills.sh):
+
+```bash
+npx skills add anchorbrowser/skills --skill anchorbrowser
+```
+
 ## `anchorbrowser`
 
 One skill that teaches an agent to use Anchor well, whichever way it reaches Anchor: the MCP tools, the TypeScript or Python SDK, or the REST API.
@@ -19,14 +27,6 @@ One skill that teaches an agent to use Anchor well, whichever way it reaches Anc
 | [`references/sdk.md`](anchorbrowser/references/sdk.md) | Calling Anchor from TypeScript or Python |
 
 The files point at the docs for request bodies, defaults and limits instead of repeating them, so they stay correct when the product changes. What they add is the judgment that spans pages: start with the lightest setup, move up one step at a time, end every session.
-
-## Install
-
-With the [skills CLI](https://skills.sh):
-
-```bash
-npx skills add anchorbrowser/skills --skill anchorbrowser
-```
 
 ## Removed: `anchorbrowser-cli`
 

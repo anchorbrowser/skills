@@ -15,7 +15,7 @@ A job that will run again belongs on rung 1 or 2. When rung 3 solved it and the 
 - **State the goal and the stop.** Name the site, the data to return and the point where the agent must stop, for example "stop at the payment page".
 - **Give a start URL** when one is known. It saves steps.
 - **Ask for structure** with an output schema when the answer feeds code. The result arrives as text, JSON text when a schema was given, so parse it.
-- **Run in a configured session** when the site needs a proxy, stealth or a login: create the session first (see [CONFIGURATION.md](CONFIGURATION.md) and [LOGINS.md](LOGINS.md)) and pass its id to the task.
+- **Run in a configured session** when the site needs a proxy, stealth or a login: create the session first (see [configuration.md](configuration.md) and [logins.md](logins.md)) and pass its id to the task.
 - **Long jobs run async.** Start the task, then poll its status: https://docs.anchorbrowser.io/agentic-browser-control/async-perform-web-task.md
 - **Agent and model choice.** The `agent`, `provider` and `model` fields are in the Perform Web Task reference above. Computer-use agents each have a page, for example https://docs.anchorbrowser.io/agentic-browser-control/computer-use-agents/openai.md
 - **Files the task reads or produces:** https://docs.anchorbrowser.io/agentic-browser-control/agentic-file-usage.md

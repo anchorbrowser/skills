@@ -21,7 +21,7 @@ These held in runs against `anchorbrowser` 1.0.0 (npm) and 1.0.1 (PyPI).
 
 ## The shape, in both languages
 
-A web goal inside a configured session. Swap the settings for the rung chosen in [CONFIGURATION.md](CONFIGURATION.md), and add `identities` as in [LOGINS.md](LOGINS.md).
+A web goal inside a configured session. Swap the settings for the rung chosen in [configuration.md](configuration.md), and add `identities` as in [logins.md](logins.md).
 
 ```ts
 import { Sessions, Tools } from 'anchorbrowser';

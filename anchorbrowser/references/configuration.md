@@ -8,7 +8,7 @@ Which session settings to use for a site. The exact request bodies, in curl, Nod
 
 ## The ladder
 
-Start on rung 1. Move up one rung only when a run shows a bot wall (see [BLOCKED.md](BLOCKED.md)). Each rung costs more than the one below, and most sites never need the top.
+Start on rung 1. Move up one rung only when a run shows a bot wall (see [blocked.md](blocked.md)). Each rung costs more than the one below, and most sites never need the top.
 
 1. **Default session.** An empty body. No proxy, no extra stealth, no captcha solving. Works on the Free plan.
 2. **Stealth.** Anchor proxy with a country, extra stealth, captcha solving. The usual answer for a site that checks for bots.

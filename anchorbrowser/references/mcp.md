@@ -16,7 +16,7 @@ The main server alone covers every job. The other two are optional.
 
 ## Pick a tool
 
-Take the first rung that fits. The reasoning behind the order is in [TASKS.md](TASKS.md).
+Take the first rung that fits. The reasoning behind the order is in [tasks.md](tasks.md).
 
 1. **A saved task the user names.** `list_tasks`, `run_task` once the user approves the run, then `get_execution` with `wait_seconds`.
 2. **A known site.** `search_action_index` with the bare domain, then `execute_action_index`. With the Actions server: `find_actions`, then `run_action`.
@@ -26,7 +26,7 @@ Take the first rung that fits. The reasoning behind the order is in [TASKS.md](T
 
 ## A configured session
 
-`create_session` builds the browser that rungs 2 and 3 run in: pass the `id` it returns as `sessionId`. Which settings to pass: [CONFIGURATION.md](CONFIGURATION.md). Logins: [LOGINS.md](LOGINS.md). To let the user watch or take over, share the `live_view_url` it returns.
+`create_session` builds the browser that rungs 2 and 3 run in: pass the `id` it returns as `sessionId`. Which settings to pass: [configuration.md](configuration.md). Logins: [logins.md](logins.md). To let the user watch or take over, share the `live_view_url` it returns.
 
 ## Close
 

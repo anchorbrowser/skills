@@ -11,8 +11,8 @@ When the job is a single page (its content, a screenshot, a PDF), one tool call 
 
 ## When to leave this path
 
-- The page needs clicks, typing or scrolling before the data appears: a web task (see [TASKS.md](TASKS.md)).
-- The page sits behind a login: a session with an identity (see [LOGINS.md](LOGINS.md)).
+- The page needs clicks, typing or scrolling before the data appears: a web task (see [tasks.md](tasks.md)).
+- The page sits behind a login: a session with an identity (see [logins.md](logins.md)).
 - Many pages from one site, with state kept between them: one session driven step by step, so the site sees one visitor.
 
 ## Files
@@ -22,4 +22,4 @@ When the job is a single page (its content, a screenshot, a PDF), one tool call 
 
 ## Done when
 
-The content or file is in hand and its source URL is reported with it. An empty or challenge page is reported as one, and the next step is [BLOCKED.md](BLOCKED.md).
+The content or file is in hand and its source URL is reported with it. An empty or challenge page is reported as one, and the next step is [blocked.md](blocked.md).

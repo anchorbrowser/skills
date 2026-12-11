@@ -22,13 +22,13 @@ Read the one file that matches the job. Each is short and points at the docs pag
 
 | The job | Read |
 | --- | --- |
-| Which session settings for this site: proxy, stealth, captcha solving, Mac hardware, timeouts | [CONFIGURATION.md](CONFIGURATION.md) |
-| A run was blocked, challenged, or came back empty | [BLOCKED.md](BLOCKED.md) |
-| The site needs an account: identities, MFA, sign-in links | [LOGINS.md](LOGINS.md) |
-| A web goal in plain language, structured output, saved tasks, verified site actions | [TASKS.md](TASKS.md) |
-| One page fetched, captured or printed in a single call | [EXTRACTION.md](EXTRACTION.md) |
-| Calling Anchor through its MCP tools | [MCP.md](MCP.md) |
-| Calling Anchor from TypeScript or Python code | [SDK.md](SDK.md) |
+| Which session settings for this site: proxy, stealth, captcha solving, Mac hardware, timeouts | [references/configuration.md](references/configuration.md) |
+| A run was blocked, challenged, or came back empty | [references/blocked.md](references/blocked.md) |
+| The site needs an account: identities, MFA, sign-in links | [references/logins.md](references/logins.md) |
+| A web goal in plain language, structured output, saved tasks, verified site actions | [references/tasks.md](references/tasks.md) |
+| One page fetched, captured or printed in a single call | [references/extraction.md](references/extraction.md) |
+| Calling Anchor through its MCP tools | [references/mcp.md](references/mcp.md) |
+| Calling Anchor from TypeScript or Python code | [references/sdk.md](references/sdk.md) |
 
 ## Rules that hold on every path
 

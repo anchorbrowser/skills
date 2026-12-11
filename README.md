@@ -10,13 +10,13 @@ One skill that teaches an agent to use Anchor well, whichever way it reaches Anc
 
 | File | Covers |
 | --- | --- |
-| [`CONFIGURATION.md`](anchorbrowser/CONFIGURATION.md) | Which session settings for which site: the ladder from a default session to Mac hardware, proxies, location, timeouts |
-| [`BLOCKED.md`](anchorbrowser/BLOCKED.md) | Working out why a run was blocked and what to change |
-| [`LOGINS.md`](anchorbrowser/LOGINS.md) | Identities, applications, sign-in links, MFA |
-| [`TASKS.md`](anchorbrowser/TASKS.md) | Saved tasks, the action index, plain-language web tasks |
-| [`EXTRACTION.md`](anchorbrowser/EXTRACTION.md) | One page fetched, captured or printed in a single call |
-| [`MCP.md`](anchorbrowser/MCP.md) | The three MCP servers and which tool to call |
-| [`SDK.md`](anchorbrowser/SDK.md) | Calling Anchor from TypeScript or Python |
+| [`references/configuration.md`](anchorbrowser/references/configuration.md) | Which session settings for which site: the ladder from a default session to Mac hardware, proxies, location, timeouts |
+| [`references/blocked.md`](anchorbrowser/references/blocked.md) | Working out why a run was blocked and what to change |
+| [`references/logins.md`](anchorbrowser/references/logins.md) | Identities, applications, sign-in links, MFA |
+| [`references/tasks.md`](anchorbrowser/references/tasks.md) | Saved tasks, the action index, plain-language web tasks |
+| [`references/extraction.md`](anchorbrowser/references/extraction.md) | One page fetched, captured or printed in a single call |
+| [`references/mcp.md`](anchorbrowser/references/mcp.md) | The three MCP servers and which tool to call |
+| [`references/sdk.md`](anchorbrowser/references/sdk.md) | Calling Anchor from TypeScript or Python |
 
 The files point at the docs for request bodies, defaults and limits instead of repeating them, so they stay correct when the product changes. What they add is the judgment that spans pages: start with the lightest setup, move up one step at a time, end every session.
 

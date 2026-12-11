@@ -23,7 +23,7 @@ A value the agent must type but should never see, such as a card number the user
 
 ## Tool and method names
 
-Over MCP: `list_applications`, `list_application_identities`, `create_identity`, `create_reauth_link`, `create_identity_link`, `reauthenticate_identity`, `get_identity`. Each tool's description carries its inputs. In code: see [SDK.md](SDK.md).
+Over MCP: `list_applications`, `list_application_identities`, `create_identity`, `create_reauth_link`, `create_identity_link`, `reauthenticate_identity`, `get_identity`. Each tool's description carries its inputs. In code: see [sdk.md](sdk.md).
 
 ## Done when
 

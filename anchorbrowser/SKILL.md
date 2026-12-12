@@ -18,7 +18,7 @@ The docs are the source of truth for inputs, defaults and limits. Read the page 
 
 ## Route
 
-Read the one file that matches the job. Each is short and points at the docs pages it depends on.
+Start with the job, then consult the matching interface and any login or recovery guidance it needs.
 
 | The job | Read |
 | --- | --- |
@@ -32,8 +32,9 @@ Read the one file that matches the job. Each is short and points at the docs pag
 
 ## Rules that hold on every path
 
-- **Lightest first.** A default session costs least and is enough for most sites. Add settings when a run shows the site needs them.
-- **Close.** The job is done when every session it opened has ended. Calls that start their own session leave it running; the file for your path says how to end it.
+- **Lightest first.** Honor required settings from the start. Otherwise use defaults and add options only when evidence warrants them.
+- **Close only sessions you opened**, including implicit ones, unless asked to keep them. Leave supplied sessions open.
 - **Read the status.** A run can return with a failed or partial status. Report it as it is, with only the data that came back.
 - **Credentials travel by link.** Logins go through identities and sign-in links, so passwords and MFA codes stay out of the conversation.
-- **Purchases and payments** run only when the user asked for exactly that.
+- **Respect the stopping point.** Inspect, draft or fill without committing. Before any change, verify the account, target and scope; ask if ambiguous or mismatched. Only send, submit, cancel, purchase or pay when explicitly requested. Verify the resulting state (including quantities), then stop.
+- **Never blindly replay a write.** After a timeout, challenge or ambiguous response, check the receipt or destination state first. If still uncertain, report it and pause.

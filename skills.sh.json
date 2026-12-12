@@ -1,0 +1,16 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Core",
+      "description": "Best practices for every Anchor job",
+      "skills": ["anchorbrowser"]
+    },
+    {
+      "title": "Jobs",
+      "description": "Testing a web app in a real browser",
+      "skills": ["ui-qa"]
+    }
+  ]
+}

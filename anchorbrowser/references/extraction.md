@@ -1,6 +1,6 @@
 # One page, one call
 
-When the job is a single page (its content, a screenshot, a PDF), one tool call returns it.
+Use one call when the URL alone reproduces the requested state. After login, navigation or filtering, capture the current tab in the same session instead.
 
 | Need | Use | Docs |
 | --- | --- | --- |
@@ -16,6 +16,8 @@ When the job is a single page (its content, a screenshot, a PDF), one tool call 
 - Many pages from one site, with state kept between them: one session driven step by step, so the site sees one visitor.
 
 ## Files
+
+For a site's own export, download the original in the working session, not a printout. Wait for completion and retrieve files before closing. Check contents and type (a login page isn't a document), requested date range and file count. Resolve authentication or report gaps; a click or link isn't delivery.
 
 - Downloads a session makes: https://docs.anchorbrowser.io/advanced/file-download.md
 - Uploading a file into a page: https://docs.anchorbrowser.io/advanced/file-upload.md

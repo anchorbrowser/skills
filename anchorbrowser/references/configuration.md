@@ -8,20 +8,18 @@ Which session settings to use for a site. The exact request bodies, in curl, Nod
 
 ## The ladder
 
-Start on rung 1. Move up one rung only when a run shows a bot wall (see [blocked.md](blocked.md)). Each rung costs more than the one below, and most sites never need the top.
+Apply required settings before the first request. For a specified location, set the proxy country up front without adding unrelated options. Otherwise start on rung 1. Escalate only for a confirmed bot wall (see [blocked.md](blocked.md)).
 
 1. **Default session.** An empty body. No proxy, no extra stealth, no captcha solving. Works on the Free plan.
 2. **Stealth.** Anchor proxy with a country, extra stealth, captcha solving. The usual answer for a site that checks for bots.
 3. **Residential.** Rung 2 with a residential proxy. For a site that scores datacenter addresses badly.
 4. **Mac hardware.** A session on real Apple hardware. The strongest single setup in Anchor's published runs.
 
-A rung is settled after **three runs**. Results move between visits, so one pass or one block proves little.
-
 ## Couplings the docs state, gathered in one place
 
 - Extra stealth stays on only while the proxy is active. Turn the two on together.
 - Captcha solving needs an active proxy or a browser profile.
-- Plans gate options: the proxy and captcha solving need Starter, extra stealth needs Growth. When `create_session` rejects an option, retry without it and tell the user which one the plan lacks. Plans: https://docs.anchorbrowser.io/pricing.md
+- Check plan limits: https://docs.anchorbrowser.io/pricing.md. If a required option is unavailable, stop and explain the constraint. Drop only optional settings and disclose the change.
 - The recommended cloud configuration also turns `keep_http_cache` on and `adblock` and `popup_blocker` off. With `keep_http_cache` on, a request answered from cache never reaches request interception such as Playwright `page.route`, so leave it off when the script must see every request.
 - On a Mac session `adblock`, `popup_blocker` and `keep_http_cache` have no effect. Mac sessions have their own limits on concurrency and duration; read them in the stealth page before planning parallel work.
 - A site that shows a login or sign-up wall to a browser it has never seen: `browser.warm_up`, described under "Session warm-up" in the stealth page.
@@ -40,4 +38,4 @@ A session ends on `max_duration` or on `idle_timeout`, whichever comes first, an
 
 ## Done when
 
-The chosen rung is the lowest one that passed three runs, the user knows which options were used and which the plan refused, and the settings came from the docs pages above.
+The session meets the requested constraints at the lowest working cost, or the user knows what prevented it.

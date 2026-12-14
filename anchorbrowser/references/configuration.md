@@ -15,11 +15,13 @@ Apply required settings before the first request. For a specified location, set 
 3. **Residential.** Rung 2 with a residential proxy. For a site that scores datacenter addresses badly.
 4. **Mac hardware.** A session on real Apple hardware. The strongest single setup in Anchor's published runs.
 
+A rung is settled after **three runs** of a read-only step. Results move between visits, so one pass or one block proves little. Never repeat a write to test a rung.
+
 ## Couplings the docs state, gathered in one place
 
 - Extra stealth stays on only while the proxy is active. Turn the two on together.
 - Captcha solving needs an active proxy or a browser profile.
-- Check plan limits: https://docs.anchorbrowser.io/pricing.md. If a required option is unavailable, stop and explain the constraint. Drop only optional settings and disclose the change.
+- Plans gate options: the proxy and captcha solving need Starter, extra stealth needs Growth. Plans: https://docs.anchorbrowser.io/pricing.md. If a required option is unavailable, stop and explain the constraint. Drop only optional settings and disclose the change.
 - The recommended cloud configuration also turns `keep_http_cache` on and `adblock` and `popup_blocker` off. With `keep_http_cache` on, a request answered from cache never reaches request interception such as Playwright `page.route`, so leave it off when the script must see every request.
 - On a Mac session `adblock`, `popup_blocker` and `keep_http_cache` have no effect. Mac sessions have their own limits on concurrency and duration; read them in the stealth page before planning parallel work.
 - A site that shows a login or sign-up wall to a browser it has never seen: `browser.warm_up`, described under "Session warm-up" in the stealth page.
@@ -38,4 +40,4 @@ A session ends on `max_duration` or on `idle_timeout`, whichever comes first, an
 
 ## Done when
 
-The session meets the requested constraints at the lowest working cost, or the user knows what prevented it.
+The chosen rung is the lowest one that passed three read-only runs and meets the requested constraints, or the user knows what prevented it.

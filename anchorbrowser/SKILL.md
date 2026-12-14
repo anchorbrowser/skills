@@ -18,7 +18,7 @@ The docs are the source of truth for inputs, defaults and limits. Read the page 
 
 ## Route
 
-Start with the job, then consult the matching interface and any login or recovery guidance it needs.
+Read the file that matches the job, plus [logins.md](references/logins.md) or [blocked.md](references/blocked.md) if the job needs them.
 
 | The job | Read |
 | --- | --- |
@@ -33,7 +33,7 @@ Start with the job, then consult the matching interface and any login or recover
 ## Rules that hold on every path
 
 - **Lightest first.** Honor required settings from the start. Otherwise use defaults and add options only when evidence warrants them.
-- **Close only sessions you opened**, including implicit ones, unless asked to keep them. Leave supplied sessions open.
+- **Close only sessions you opened.** That includes the ones calls open for you: `agentTask` and `performWebTask` without a session id start their own session and leave it running. Leave a session the user supplied, or asked to keep, open.
 - **Read the status.** A run can return with a failed or partial status. Report it as it is, with only the data that came back.
 - **Credentials travel by link.** Logins go through identities and sign-in links, so passwords and MFA codes stay out of the conversation.
 - **Respect the stopping point.** Inspect, draft or fill without committing. Before any change, verify the account, target and scope; ask if ambiguous or mismatched. Only send, submit, cancel, purchase or pay when explicitly requested. Verify the resulting state (including quantities), then stop.

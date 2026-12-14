@@ -1,6 +1,6 @@
 # Anchor from code
 
-For code-only requests, provide the script without running it. Otherwise run only within the authorized scope. Check method names and options here:
+Write the script and **run** it, unless the user asked only for code. Running opens real sessions and spends credits, so keep the run to the sites, accounts and actions the user named, and stop before any write they did not ask for. Method names, options and examples for every call are in the docs; read them there:
 
 - SDK overview and install, both languages: https://docs.anchorbrowser.io/quickstart/use-via-sdk.md
 - SDK reference: https://docs.anchorbrowser.io/sdk-reference/overview.md
@@ -38,7 +38,8 @@ try {
     },
   });
   const { status, result } = task as unknown as { status: string; result: unknown };
-  if (status !== 'success') throw new Error(`task ended ${status}`);
+  const detail = typeof result === 'string' ? result : JSON.stringify(result);
+  if (status !== 'success') throw new Error(`task ended ${status}: ${detail?.slice(0, 500)}`);
   const data = typeof result === 'string' ? JSON.parse(result) : result;
   if (typeof data?.title !== 'string') throw new Error('Missing title');
   console.log(data.title);
@@ -62,7 +63,7 @@ try:
         output_schema={"type": "object", "properties": {"title": {"type": "string"}}, "required": ["title"]},
     )
     if task.data.status != "success":
-        raise RuntimeError(f"task ended {task.data.status}")
+        raise RuntimeError(f"task ended {task.data.status}: {str(task.data.result)[:500]}")
     result = task.data.result
     data = json.loads(result) if isinstance(result, str) else result
     if not isinstance(data, dict) or not isinstance(data.get("title"), str):
@@ -72,6 +73,24 @@ finally:
     anchor.sessions.delete_session(session_id)
 ```
 
+A configured session changes only the create call. This is rung 2 of [configuration.md](configuration.md) without extra stealth, which needs Growth. The proxy comes first because captcha solving needs it:
+
+```ts
+const session = await Sessions.createSession({
+  body: {
+    session: { proxy: { active: true, type: 'anchor_proxy', country_code: 'us' } },
+    browser: { captcha_solver: { active: true } },
+  },
+});
+```
+
+```python
+session = anchor.sessions.create_session(
+    session={"proxy": {"active": True, "type": "anchor_proxy", "country_code": "us"}},
+    browser={"captcha_solver": {"active": True}},
+)
+```
+
 ## Done when
 
-Report whether the script ran, the real status and any verified output. End sessions you opened.
+When you ran it: the script ran, every session it opened has ended, and the answer reports the real status with only the data that came back. When the user asked only for code: say it was not run.

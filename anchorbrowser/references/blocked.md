@@ -10,8 +10,9 @@ A bot wall, a login wall and a stuck agent look alike in a failed result and nee
    - **Login wall**: the site wants an account. That is the site's rule, so go to [logins.md](logins.md).
    - **Stuck agent**: the page loaded and the agent ran out of steps or took a wrong turn. Go to [tasks.md](tasks.md).
    - **Wrong region**: the site serves a different page, price or refusal for the session's country. Set `country_code` as in [configuration.md](configuration.md).
-3. **Run it three times** on the current settings. A site can open on one visit and wall the next. Done when you know whether the block repeats.
-4. **Move up one rung** of the ladder in [configuration.md](configuration.md), then repeat from step 1. One rung at a time, so the fix is the cheapest one that works.
+3. **Check for side effects first.** If a write may have landed, verify destination state before going further. Never repeat a write to diagnose a block.
+4. **Repeat the read-only step three times** on the current settings. A site can open on one visit and wall the next. Done when you know whether the block repeats.
+5. **Move up one rung** of the ladder in [configuration.md](configuration.md) only when the block repeats, then repeat from step 1. One rung at a time, so the fix is the cheapest one that works.
 
 ## Specific walls
 

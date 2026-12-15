@@ -18,8 +18,8 @@ The main server alone covers every job. The other two are optional.
 
 Take the first rung that fits. The reasoning behind the order is in [tasks.md](tasks.md).
 
-1. **A saved task the user names.** `list_tasks`, `run_task` once the user approves the run, then `get_execution` with `wait_seconds`.
-2. **A known site.** `search_action_index` with the bare domain, then `execute_action_index`. With the Actions server: `find_actions`, then `run_action`.
+1. **A saved task the user names.** `list_tasks`; ask for the task ID if ambiguous. After approval, `run_task`, then `get_execution` with `wait_seconds`.
+2. **A known site.** `search_action_index` once with the bare domain. Check the match as in [tasks.md](tasks.md) before `execute_action_index`; fall through if none fits. Actions server: `find_actions`, `run_action`.
 3. **Any other web goal.** `perform_web_task`, then poll `get_web_task_status` until `COMPLETED` or `FAILED`, then read `result.status`.
 4. **Driving the page yourself.** The Browser server's `anchor_*` tools. They open their own browser on the first call, so session settings and saved logins belong to rungs 2 and 3. Finish with `anchor_close`.
 5. **Anything else in the API.** `list_endpoints`, `get_endpoint`, then `call_endpoint_read` or `call_endpoint_write`.

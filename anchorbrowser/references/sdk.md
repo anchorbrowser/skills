@@ -1,6 +1,6 @@
 # Anchor from code
 
-Write the script and **run** it. Method names, options and examples for every call are in the docs; read them there:
+Write the script and **run** it, unless the user asked only for code. Running opens real sessions and spends credits, so keep the run to the sites, accounts and actions the user named, and stop before any write they did not ask for. Method names, options and examples for every call are in the docs; read them there:
 
 - SDK overview and install, both languages: https://docs.anchorbrowser.io/quickstart/use-via-sdk.md
 - SDK reference: https://docs.anchorbrowser.io/sdk-reference/overview.md
@@ -16,22 +16,17 @@ These held in runs against `anchorbrowser` 1.0.0 (npm) and 1.0.1 (PyPI).
 
 - **Own the session.** Create it, work in it, end it in `finally`. A script that fails halfway still ends its session.
 - **Calls that start their own session leave it running.** `agentTask` and `performWebTask` without a session id both do. Take the session id from the result and end it.
-- **A task result is text.** With an output schema it is JSON text, so parse it. Read `status` before using the result.
+- **Check status first.** Label partial output. For structured results, decode JSON strings once and validate the returned fields.
 - **TypeScript:** save the script as `task.mts` and run `npx tsx task.mts`; the `.mts` extension gives top-level `await`. Calls return the response body and throw on an HTTP error. The published types are looser than the responses, so ids need `!` and some results need a cast.
 
 ## The shape, in both languages
 
-A web goal inside a configured session. Swap the settings for the rung chosen in [configuration.md](configuration.md), and add `identities` as in [logins.md](logins.md).
+A web goal inside a default session. Add settings from [configuration.md](configuration.md) or `identities` from [logins.md](logins.md) when needed.
 
 ```ts
 import { Sessions, Tools } from 'anchorbrowser';
 
-const session = await Sessions.createSession({
-  body: {
-    session: { proxy: { active: true, type: 'anchor_proxy', country_code: 'us' } },
-    browser: { captcha_solver: { active: true } },
-  },
-});
+const session = await Sessions.createSession({ body: {} });
 const sessionId = session.data!.id!;
 try {
   const task = await Tools.performWebTask({
@@ -42,9 +37,12 @@ try {
       output_schema: { type: 'object', properties: { title: { type: 'string' } }, required: ['title'] },
     },
   });
-  const { status, result } = task as unknown as { status: string; result: string };
-  if (status !== 'success') throw new Error(`task ended ${status}: ${result}`);
-  console.log(JSON.parse(result));
+  const { status, result } = task as unknown as { status: string; result: unknown };
+  const detail = typeof result === 'string' ? result : JSON.stringify(result);
+  if (status !== 'success') throw new Error(`task ended ${status}: ${detail?.slice(0, 500)}`);
+  const data = typeof result === 'string' ? JSON.parse(result) : result;
+  if (typeof data?.title !== 'string') throw new Error('Missing title');
+  console.log(data.title);
 } finally {
   await Sessions.deleteSession({ path: { session_id: sessionId } });
 }
@@ -55,10 +53,7 @@ import json
 from anchorbrowser import Anchorbrowser
 
 anchor = Anchorbrowser()
-session = anchor.sessions.create_session(
-    session={"proxy": {"active": True, "type": "anchor_proxy", "country_code": "us"}},
-    browser={"captcha_solver": {"active": True}},
-)
+session = anchor.sessions.create_session()
 session_id = session.data.id
 try:
     task = anchor.tools.perform_web_task(
@@ -68,12 +63,34 @@ try:
         output_schema={"type": "object", "properties": {"title": {"type": "string"}}, "required": ["title"]},
     )
     if task.data.status != "success":
-        raise RuntimeError(f"task ended {task.data.status}: {task.data.result}")
-    print(json.loads(task.data.result))
+        raise RuntimeError(f"task ended {task.data.status}: {str(task.data.result)[:500]}")
+    result = task.data.result
+    data = json.loads(result) if isinstance(result, str) else result
+    if not isinstance(data, dict) or not isinstance(data.get("title"), str):
+        raise ValueError("Missing title")
+    print(data["title"])
 finally:
     anchor.sessions.delete_session(session_id)
 ```
 
+A configured session changes only the create call. This is rung 2 of [configuration.md](configuration.md) without extra stealth, which needs Growth. The proxy comes first because captcha solving needs it:
+
+```ts
+const session = await Sessions.createSession({
+  body: {
+    session: { proxy: { active: true, type: 'anchor_proxy', country_code: 'us' } },
+    browser: { captcha_solver: { active: true } },
+  },
+});
+```
+
+```python
+session = anchor.sessions.create_session(
+    session={"proxy": {"active": True, "type": "anchor_proxy", "country_code": "us"}},
+    browser={"captcha_solver": {"active": True}},
+)
+```
+
 ## Done when
 
-The script ran, every session it opened has ended, and the answer reports the real status with only the data that came back.
+When you ran it: the script ran, every session it opened has ended, and the answer reports the real status with only the data that came back. When the user asked only for code: say it was not run.

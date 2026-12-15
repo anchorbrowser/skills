@@ -6,10 +6,12 @@ Credentials travel by link. The user signs in on Anchor's page, so the conversat
 
 ## Pick the case
 
+For a status check, inspect the existing session for signed-in account evidence without changing it. A ready identity alone doesn't prove that tab is signed in. If several accounts or records match, ask for a distinguishing identifier before accessing private data.
+
 1. **A login for this site already exists.** List applications, list that application's identities, and pass the identity when creating the session: `identities: [{ "id": "<identity id>" }]`. Applications and identities: https://docs.anchorbrowser.io/essentials/applications.md
 2. **No login yet, and the account is the user's own.** Create an identity for the site URL without credentials, create a sign-in link for it, and hand the user the link. Done when the identity's status is ready.
 3. **Many end users each connect their own account.** One application, one sign-in link per person: https://docs.anchorbrowser.io/essentials/authenticated-applications.md and https://docs.anchorbrowser.io/essentials/omniconnect.md
-4. **The site signed the identity out.** Reauthenticate it. If that reports a failed login, send the user a fresh sign-in link.
+4. **The site signed the identity out.** Reauthenticate it if authorized. Over REST the call waits by default and returns the result. Over MCP, or with `sync: false`, it returns `pending` at once: poll `get_identity` within a time limit instead of starting another login. `active` or `validated` means ready; for `failed` or `agent_failed`, report failure and offer a fresh sign-in link.
 
 ## Second factors
 
